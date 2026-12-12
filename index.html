@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>SwitchLab | Precision Keyboards, Curated for Real Work</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand" id="brand-home" aria-label="SwitchLab Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-mark-inner"></span>
+        </span>
+        <span class="brand-name">SwitchLab</span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
+        <button type="button" class="nav-btn is-active" data-view="beranda">Beranda</button>
+        <button type="button" class="nav-btn" data-view="finder">Switch Finder</button>
+        <button type="button" class="nav-btn" data-view="katalog">Katalog</button>
+        <button type="button" class="nav-btn" data-view="lacak">Lacak Pesanan</button>
+        <button type="button" class="nav-btn" data-view="admin">Admin</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-cart" id="open-cart-btn" aria-label="Buka keranjang belanja">
+          <span>Keranjang</span>
+          <span class="cart-count" id="header-cart-count">0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav" aria-label="Buka menu navigasi">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <!-- VIEW 1: BERANDA -->
+    <section id="view-beranda" class="view-section is-visible" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">SWITCHLAB CURATED HARDWARE</p>
+            <h1 id="hero-heading">Precision Keyboards, Curated for Real Work.</h1>
+            <p class="hero-subtext">Mechanical keyboard dan switch terkurasi untuk ngoding, kerja fokus, dan setup meja rapi tanpa bingung memilih spesifikasi.</p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary" data-goto="finder">Cari Switch Cocok</button>
+              <button type="button" class="btn btn-secondary" data-goto="katalog">Lihat Katalog</button>
+            </div>
+          </div>
+
+          <figure class="hero-media">
+            <img src="images/hero_sl65.png" alt="SwitchLab SL-65 Silent Coder compact 65 percent mechanical keyboard" class="hero-img">
+            <figcaption class="hero-caption">
+              <div>
+                <strong>SL-65 Silent Coder</strong>
+                <span>65% Layout / Silent Tactile / USB-C &amp; Wireless</span>
+              </div>
+              <span class="price-tag">Rp549.000</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="principles-strip" aria-label="Standar kurasi SwitchLab">
+          <article class="principle-item">
+            <span class="principle-index">01</span>
+            <h2>Profil Akustik Jelas</h2>
+            <p>Setiap keyboard mencantumkan tingkat suara dan tipe switch secara transparan agar aman dipakai di kantor maupun ruang kos.</p>
+          </article>
+          <article class="principle-item">
+            <span class="principle-index">02</span>
+            <h2>Panduan Ramah Pemula</h2>
+            <p>Fitur Switch Finder membantu memilih layout 65%, 75%, atau TKL sesuai kebiasaan kerja tanpa harus menghafal istilah teknis.</p>
+          </article>
+          <article class="principle-item">
+            <span class="principle-index">03</span>
+            <h2>QC &amp; Kemasan Protektif</h2>
+            <p>Uji tombol dan stabilizer sebelum kirim, dikemas boks rigid berlapis busa pelindung sudut untuk pengiriman aman se-Indonesia.</p>
+          </article>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <h2>Pilihan Utama Minggu Ini</h2>
+            <p>Katalog inti dengan harga Rupiah transparan, stok terkurasi, dan informasi switch lengkap.</p>
+          </div>
+          <div id="featured-grid" class="product-grid"></div>
+        </div>
+
+        <div class="promo-strip">
+          <div class="promo-strip-copy">
+            <h2>Penawaran Transaksi Pertama</h2>
+            <p>Gunakan kode <strong>FIRSTKEY10</strong> saat checkout untuk potongan 10% (minimal belanja Rp250.000). SL-65 Silent Coder menjadi <strong>Rp494.100</strong> sebelum ongkir.</p>
+          </div>
+          <div class="promo-strip-actions">
+            <button type="button" class="btn btn-primary" id="copy-promo-btn">Salin Kode FIRSTKEY10</button>
+            <button type="button" class="btn btn-secondary" data-goto="finder">Mulai Switch Finder</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: INTERACTIVE SWITCH & LAYOUT FINDER -->
+    <section id="view-finder" class="view-section" aria-labelledby="finder-heading" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h1 id="finder-heading">Interactive Switch &amp; Layout Finder</h1>
+          <p>Pilih aktivitas utama, preferensi suara tombol, dan anggaran untuk mendapatkan rekomendasi perangkat paling sesuai.</p>
+        </div>
+
+        <div class="finder-layout">
+          <div class="finder-controls">
+            <fieldset class="finder-group">
+              <legend>1. Aktivitas Utama</legend>
+              <div class="choice-grid" id="finder-activity">
+                <button type="button" class="choice-btn is-selected" data-group="activity" data-value="coding">Ngoding &amp; Menulis Panjang</button>
+                <button type="button" class="choice-btn" data-group="activity" data-value="office">Kantor / Ruang Bersama</button>
+                <button type="button" class="choice-btn" data-group="activity" data-value="studio">Desain &amp; Multitasking (Knob/F-Row)</button>
+                <button type="button" class="choice-btn" data-group="activity" data-value="beginner">Pemula (Ingin Coba Rasa Switch)</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="finder-group">
+              <legend>2. Karakter Suara &amp; Rasa Tekan</legend>
+              <div class="choice-grid" id="finder-feel">
+                <button type="button" class="choice-btn is-selected" data-group="feel" data-value="silent">Senyap &amp; Halus (Silent Tactile)</button>
+                <button type="button" class="choice-btn" data-group="feel" data-value="linear">Creamy &amp; Ringan (Linear)</button>
+                <button type="button" class="choice-btn" data-group="feel" data-value="tactile">Tegas &amp; Berumpan Balik (Tactile)</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="finder-group">
+              <legend>3. Rentang Anggaran</legend>
+              <div class="choice-grid" id="finder-budget">
+                <button type="button" class="choice-btn" data-group="budget" data-value="low">Di bawah Rp250.000</button>
+                <button type="button" class="choice-btn is-selected" data-group="budget" data-value="mid">Rp500.000 - Rp650.000</button>
+                <button type="button" class="choice-btn" data-group="budget" data-value="high">Rp650.000 - Rp750.000</button>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="finder-result" id="finder-result" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: KATALOG LENGKAP -->
+    <section id="view-katalog" class="view-section" aria-labelledby="catalog-heading" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h1 id="catalog-heading">Katalog SwitchLab</h1>
+          <p>Seluruh produk telah dikurasi dengan spesifikasi layout, tipe switch, konektivitas, dan harga Rupiah yang konsisten.</p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filter-tabs" id="catalog-filters" role="group" aria-label="Filter kategori produk">
+            <button type="button" class="filter-btn is-active" data-cat="all">Semua</button>
+            <button type="button" class="filter-btn" data-cat="keyboard">Keyboard</button>
+            <button type="button" class="filter-btn" data-cat="bundle">Bundle</button>
+            <button type="button" class="filter-btn" data-cat="aksesoris">Aksesoris</button>
+          </div>
+
+          <div class="toolbar-inputs">
+            <div class="field-inline">
+              <label for="catalog-search">Cari produk</label>
+              <input type="search" id="catalog-search" placeholder="Contoh: silent, 75%, tester">
+            </div>
+            <div class="field-inline">
+              <label for="catalog-sort">Urutkan</label>
+              <select id="catalog-sort">
+                <option value="featured">Urutan Kurasi</option>
+                <option value="price-asc">Harga Terendah</option>
+                <option value="price-desc">Harga Tertinggi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="catalog-grid" class="product-grid"></div>
+        <div id="catalog-empty" class="empty-state" hidden>
+          <h2>Produk tidak ditemukan</h2>
+          <p>Tidak ada perangkat yang cocok dengan kata kunci atau filter kategori yang dipilih.</p>
+          <button type="button" class="btn btn-secondary" id="reset-catalog-btn">Reset Filter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: LACAK PESANAN -->
+    <section id="view-lacak" class="view-section" aria-labelledby="track-heading" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h1 id="track-heading">Lacak Pesanan Simulasi</h1>
+          <p>Masukkan nomor pesanan (contoh: SL-2026-001 s.d. SL-2026-005 atau pesanan baru dari checkout) untuk melihat status QC dan pengiriman.</p>
+        </div>
+
+        <form id="track-form" class="track-search-card" novalidate>
+          <div class="form-field">
+            <label for="track-input">Nomor Pesanan</label>
+            <div class="track-input-row">
+              <input type="text" id="track-input" value="SL-2026-001" autocomplete="off">
+              <button type="submit" class="btn btn-primary">Lacak Status</button>
+            </div>
+            <p class="field-error" id="track-error" role="alert" hidden></p>
+          </div>
+          <div class="quick-ids" id="quick-track-ids" aria-label="Contoh nomor pesanan simulasi"></div>
+        </form>
+
+        <div id="track-result" class="track-result-panel"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: DASHBOARD ADMIN -->
+    <section id="view-admin" class="view-section" aria-labelledby="admin-heading" hidden>
+      <div class="container">
+        <div class="admin-top">
+          <div class="section-head">
+            <h1 id="admin-heading">Dashboard Operasional Admin (Simulasi)</h1>
+            <p>Ringkasan pesanan simulasi, pembaruan status proses, kontrol stok SKU, dan ekspor data transaksi ke CSV.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="export-csv-btn">Ekspor Laporan CSV</button>
+        </div>
+
+        <div class="kpi-grid" id="admin-kpis"></div>
+
+        <div class="admin-panel">
+          <div class="panel-head">
+            <h2>Daftar Pesanan Simulasi</h2>
+            <span class="panel-note">Data penerima disamarkan (masked PII) sesuai praktik privasi UI.</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID Pesanan</th>
+                  <th>Penerima</th>
+                  <th>Ringkasan Item</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="panel-head">
+            <h2>Kontrol Stok Katalog (Simulasi)</h2>
+            <span class="panel-note">Perubahan stok langsung tersinkronisasi dengan halaman Katalog.</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Produk</th>
+                  <th>Harga</th>
+                  <th>Stok Tersedia</th>
+                  <th>Sesuaikan</th>
+                </tr>
+              </thead>
+              <tbody id="admin-stock-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SwitchLab</strong>
+        <p class="footer-note">Prototype E-Commerce Interaktif untuk Proyek UAS Digital Entrepreneurship (Teknik Informatika, Universitas Pamulang, 2026). Seluruh transaksi, stok, dan ulasan merupakan data simulasi.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Tangerang Selatan, Jabodetabek</span>
+        <span>Kode Promo: FIRSTKEY10</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="product-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-product-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-product-title">Detail Produk</h2>
+        <button type="button" class="icon-close-btn" id="close-product-modal" aria-label="Tutup detail produk">Tutup</button>
+      </div>
+      <div id="modal-product-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- CART & CHECKOUT DRAWER -->
+  <div id="cart-drawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2 id="cart-drawer-title">Keranjang &amp; Simulasi Checkout</h2>
+        <button type="button" class="icon-close-btn" id="close-cart-drawer" aria-label="Tutup keranjang">Tutup</button>
+      </div>
+
+      <div class="drawer-content">
+        <div id="cart-items-container"></div>
+
+        <div id="cart-empty-state" class="empty-state compact" hidden>
+          <h3>Keranjang masih kosong</h3>
+          <p>Tambahkan keyboard, bundle, atau switch tester dari Katalog atau Switch Finder.</p>
+          <button type="button" class="btn btn-secondary" id="empty-go-catalog">Jelajahi Katalog</button>
+        </div>
+
+        <div id="checkout-section" class="checkout-section" hidden>
+          <div class="promo-box">
+            <label for="promo-input">Kode Promo</label>
+            <div class="promo-row">
+              <input type="text" id="promo-input" placeholder="Masukkan FIRSTKEY10" autocomplete="off">
+              <button type="button" class="btn btn-secondary" id="apply-promo-btn">Terapkan</button>
+            </div>
+            <p id="promo-feedback" class="field-help" aria-live="polite"></p>
+          </div>
+
+          <form id="checkout-form" class="checkout-form" novalidate>
+            <h3>Data Penerima &amp; Pengiriman</h3>
+
+            <div class="form-field">
+              <label for="buyer-name">Nama Penerima</label>
+              <input type="text" id="buyer-name" required autocomplete="name">
+              <p class="field-error" id="err-buyer-name" hidden></p>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="buyer-email">Email Konfirmasi</label>
+                <input type="email" id="buyer-email" required autocomplete="email">
+                <p class="field-error" id="err-buyer-email" hidden></p>
+              </div>
+              <div class="form-field">
+                <label for="buyer-phone">Nomor WhatsApp</label>
+                <input type="tel" id="buyer-phone" required autocomplete="tel" placeholder="08xxxxxxxxxx">
+                <p class="field-error" id="err-buyer-phone" hidden></p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="buyer-city">Alamat &amp; Wilayah Pengiriman</label>
+              <input type="text" id="buyer-city" required placeholder="Contoh: Pamulang, Tangerang Selatan">
+              <p class="field-error" id="err-buyer-city" hidden></p>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="shipping-method">Metode Pengiriman</label>
+                <select id="shipping-method">
+                  <option value="20000">Jabodetabek Reguler (Rp20.000)</option>
+                  <option value="30000">Jabodetabek Same-Day (Rp30.000)</option>
+                  <option value="35000">Luar Jabodetabek Reguler (Rp35.000)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="payment-method">Metode Pembayaran (Simulasi)</label>
+                <select id="payment-method">
+                  <option value="QRIS Simulasi">QRIS (Simulasi)</option>
+                  <option value="Virtual Account BCA">Virtual Account BCA (Simulasi)</option>
+                  <option value="Transfer Bank Mandiri">Transfer Bank Mandiri (Simulasi)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="summary-box" id="checkout-summary"></div>
+
+            <button type="submit" class="btn btn-primary btn-full">Konfirmasi Pesanan Simulasi</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
